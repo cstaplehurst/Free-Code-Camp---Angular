@@ -1,0 +1,112 @@
+<!-- {{ room | json }} -->
+<!-- {{ roomsForm.pristine | json }} -->
+
+<div *ngIf="successMessage !== ''" class="alert alert-success">
+  {{ successMessage }}
+</div>
+
+<form #roomsForm="ngForm" (ngSubmit)="addRoom(roomsForm)">
+  <div class="form-group">
+    <input
+      required
+      class="form-control"
+      type="text"
+      name="roomType"
+      [(ngModel)]="room.roomType"
+      placeholder="Room Type"
+    />
+  </div>
+  <div class="form-group">
+    <input
+      #roomamenities="ngModel"
+      required
+      minlength="5"
+      maxlength="20"
+      class="form-control"
+      type="text"
+      name="amenities"
+      [(ngModel)]="room.amenities"
+      placeholder="Amenities"
+    />
+    <div class="alert alert-danger" *ngIf="roomamenities.errors?.['minlength']">
+      Amentites should be min 5 chars!
+    </div>
+    <div
+      class="alert alert-danger"
+      *ngIf="roomamenities.dirty && roomamenities.errors?.['required']"
+    >
+      Please provide the amenities.
+    </div>
+  </div>
+  <div class="form-group">
+    <input
+      class="form-control"
+      required
+      type="number"
+      name="roomPrice"
+      [(ngModel)]="room.price"
+      placeholder="Room Price per night"
+    />
+  </div>
+  <div class="form-group">
+    <input
+      class="form-control"
+      required
+      type="text"
+      name="photos"
+      [(ngModel)]="room.photos"
+      placeholder="Photos (Provide Link)"
+    />
+  </div>
+  <div class="form-group">
+    <input
+      required
+      class="form-control"
+      type="datetime"
+      name="checkInTime"
+      [(ngModel)]="room.checkinTime"
+      placeholder="Check-in Time"
+    />
+  </div>
+  <div class="form-group">
+    <input
+      class="form-control"
+      type="datetime"
+      required
+      name="checkOutTime"
+      [(ngModel)]="room.checkoutTime"
+      placeholder="Check-out Time"
+    />
+  </div>
+  <div class="form-group">
+    <input
+      class="form-control"
+      type="number"
+      required
+      min="1"
+      max="5"
+      name="rating"
+      [(ngModel)]="room.rating"
+      placeholder="Rating"
+      #roomrating="ngModel"
+    />
+    <div
+      class="alert alert-danger"
+      *ngIf="roomrating.dirty && roomrating.errors?.['min']"
+    >
+      Rating should be at least 1!
+    </div>
+    <div class="alert alert-danger" *ngIf="roomrating.errors?.['max']">
+      Rating should not exceed 5!
+    </div>
+  </div>
+  <div class="form-group">
+    <button
+      class="btn btn-primary"
+      type="submit"
+      [disabled]="roomsForm.invalid"
+    >
+      Add Room
+    </button>
+  </div>
+</form>
